@@ -1,0 +1,1873 @@
+{
+  "basePath": "/api/v1",
+  "definitions": {
+    "app.Response": {
+      "description": "The Response struct is used for wrapping the API response with a code, message, and data.",
+      "properties": {
+        "code": {
+          "description": "Code is the HTTP status code or a custom code used to indicate the result of the request\n@example 200",
+          "type": "integer"
+        },
+        "data": {
+          "description": "Data is the response data (can be any object or null)\n@example {\"id\": 1, \"name\": \"John Doe\"}"
+        },
+        "msg": {
+          "description": "Msg is the message that describes the result of the request\n@example \"Request successful\""
+        }
+      },
+      "type": "object"
+    },
+    "stubhub.CarouselEvent": {
+      "properties": {
+        "category_id": {
+          "example": 33253,
+          "type": "integer"
+        },
+        "day_of_week": {
+          "example": "Sat",
+          "type": "string"
+        },
+        "event_id": {
+          "example": 161204289,
+          "type": "integer"
+        },
+        "image_url": {
+          "type": "string"
+        },
+        "is_date_confirmed": {
+          "type": "boolean"
+        },
+        "is_time_confirmed": {
+          "type": "boolean"
+        },
+        "local_event_date": {
+          "example": "Mar 06 2027",
+          "type": "string"
+        },
+        "local_event_time": {
+          "example": "7:30 PM",
+          "type": "string"
+        },
+        "location": {
+          "example": "Kai Tak, Kowloon City",
+          "type": "string"
+        },
+        "min_price": {
+          "example": 99,
+          "type": "number"
+        },
+        "name": {
+          "example": "BTS",
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        },
+        "venue_name": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "stubhub.CarouselPerson": {
+      "properties": {
+        "available_local_events": {
+          "example": 4,
+          "type": "integer"
+        },
+        "category_id": {
+          "example": 26202,
+          "type": "integer"
+        },
+        "formatted_local_events_dates": {
+          "example": "Nov 27 - Dec 06",
+          "type": "string"
+        },
+        "image_credit_name": {
+          "type": "string"
+        },
+        "image_url": {
+          "type": "string"
+        },
+        "name": {
+          "example": "The Weeknd",
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "stubhub.CarouselResponse": {
+      "properties": {
+        "alternative_performers": {
+          "items": {
+            "$ref": "#/definitions/stubhub.CarouselPerson"
+          },
+          "type": "array"
+        },
+        "category_id": {
+          "type": "integer"
+        },
+        "extras": {
+          "description": "Extras carries every upstream field this response does not model, with\nthe shape of the upstream body (see extras.go).",
+          "type": "object"
+        },
+        "fetched_at": {
+          "type": "string"
+        },
+        "lat": {
+          "type": "number"
+        },
+        "lon": {
+          "type": "number"
+        },
+        "max": {
+          "type": "integer"
+        },
+        "maybe_interested_in": {
+          "items": {
+            "$ref": "#/definitions/stubhub.CarouselPerson"
+          },
+          "type": "array"
+        },
+        "performer_id": {
+          "type": "integer"
+        },
+        "performer_slug": {
+          "type": "string"
+        },
+        "recently_viewed": {
+          "items": {
+            "$ref": "#/definitions/stubhub.CarouselPerson"
+          },
+          "type": "array"
+        },
+        "source_url": {
+          "type": "string"
+        },
+        "top_level_category_id": {
+          "type": "integer"
+        },
+        "trending_events": {
+          "items": {
+            "$ref": "#/definitions/stubhub.CarouselEvent"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "stubhub.CategoriesResponse": {
+      "properties": {
+        "categories": {
+          "items": {
+            "$ref": "#/definitions/stubhub.Category"
+          },
+          "type": "array"
+        },
+        "count": {
+          "example": 12,
+          "type": "integer"
+        },
+        "extras": {
+          "description": "Extras carries every upstream field this response does not model, with\nthe shape of the upstream body (see extras.go).",
+          "type": "object"
+        },
+        "fetched_at": {
+          "type": "string"
+        },
+        "from": {
+          "type": "string"
+        },
+        "source_url": {
+          "type": "string"
+        },
+        "to": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "stubhub.Category": {
+      "properties": {
+        "id": {
+          "example": 5084,
+          "type": "integer"
+        },
+        "is_venue": {
+          "type": "boolean"
+        },
+        "min_price": {
+          "example": 45,
+          "type": "number"
+        },
+        "name": {
+          "example": "NFL",
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "stubhub.CategoryEvent": {
+      "properties": {
+        "country": {
+          "example": "USA",
+          "type": "string"
+        },
+        "date": {
+          "example": "Sep 15",
+          "type": "string"
+        },
+        "day_of_week": {
+          "example": "Tue",
+          "type": "string"
+        },
+        "distance_miles": {
+          "example": "26 mi",
+          "type": "string"
+        },
+        "event_id": {
+          "example": 161280784,
+          "type": "integer"
+        },
+        "has_active_listings": {
+          "type": "boolean"
+        },
+        "is_date_confirmed": {
+          "type": "boolean"
+        },
+        "is_multiday_event": {
+          "type": "boolean"
+        },
+        "is_parking_pass": {
+          "type": "boolean"
+        },
+        "is_time_confirmed": {
+          "type": "boolean"
+        },
+        "name": {
+          "example": "ERRA",
+          "type": "string"
+        },
+        "time": {
+          "example": "6:30 PM",
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        },
+        "venue_city": {
+          "example": "Sayreville",
+          "type": "string"
+        },
+        "venue_name": {
+          "example": "Starland Ballroom",
+          "type": "string"
+        },
+        "venue_state": {
+          "example": "NJ",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "stubhub.CategoryEventsResponse": {
+      "properties": {
+        "category_id": {
+          "type": "integer"
+        },
+        "count": {
+          "example": 20,
+          "type": "integer"
+        },
+        "events": {
+          "items": {
+            "$ref": "#/definitions/stubhub.CategoryEvent"
+          },
+          "type": "array"
+        },
+        "extras": {
+          "description": "Extras carries every upstream field this response does not model, with\nthe shape of the upstream body (see extras.go).",
+          "type": "object"
+        },
+        "fetched_at": {
+          "type": "string"
+        },
+        "page": {
+          "example": 1,
+          "type": "integer"
+        },
+        "page_size": {
+          "example": 20,
+          "type": "integer"
+        },
+        "source_url": {
+          "type": "string"
+        },
+        "total_count": {
+          "example": 1588,
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "stubhub.ExploreEvent": {
+      "properties": {
+        "category_id": {
+          "example": 5084,
+          "type": "integer"
+        },
+        "date": {
+          "example": "Sep 15",
+          "type": "string"
+        },
+        "day_of_week": {
+          "example": "Tue",
+          "type": "string"
+        },
+        "event_id": {
+          "example": 161341819,
+          "type": "integer"
+        },
+        "has_active_listings": {
+          "type": "boolean"
+        },
+        "image_url": {
+          "type": "string"
+        },
+        "is_date_confirmed": {
+          "type": "boolean"
+        },
+        "is_time_confirmed": {
+          "type": "boolean"
+        },
+        "location": {
+          "example": "Inglewood, CA, USA",
+          "type": "string"
+        },
+        "name": {
+          "example": "Taylor Swift",
+          "type": "string"
+        },
+        "time": {
+          "example": "10:00 AM",
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        },
+        "venue_name": {
+          "example": "SoFi Stadium",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "stubhub.ExploreResponse": {
+      "properties": {
+        "count": {
+          "example": 20,
+          "type": "integer"
+        },
+        "events": {
+          "items": {
+            "$ref": "#/definitions/stubhub.ExploreEvent"
+          },
+          "type": "array"
+        },
+        "extras": {
+          "description": "Extras carries every upstream field this response does not model, with\nthe shape of the upstream body (see extras.go).",
+          "type": "object"
+        },
+        "fetched_at": {
+          "type": "string"
+        },
+        "from": {
+          "type": "string"
+        },
+        "lat": {
+          "type": "number"
+        },
+        "lon": {
+          "type": "number"
+        },
+        "source_url": {
+          "type": "string"
+        },
+        "to": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "stubhub.NavigationCategoriesResponse": {
+      "properties": {
+        "category_id": {
+          "example": 1,
+          "type": "integer"
+        },
+        "extras": {
+          "description": "Extras carries every upstream field this response does not model, with\nthe shape of the upstream body (see extras.go).",
+          "type": "object"
+        },
+        "id": {
+          "example": 1,
+          "type": "integer"
+        },
+        "subcategories": {
+          "items": {
+            "$ref": "#/definitions/stubhub.NavigationCategory"
+          },
+          "type": "array"
+        },
+        "title": {
+          "example": "Theater",
+          "type": "string"
+        },
+        "url": {
+          "example": "https://www.stubhub.com/theater-and-arts-tickets/category/174",
+          "type": "string"
+        },
+        "view_all_content": {
+          "example": "View More Theater",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "stubhub.NavigationCategory": {
+      "properties": {
+        "id": {
+          "example": 12585,
+          "type": "integer"
+        },
+        "subcategories": {
+          "items": {
+            "$ref": "#/definitions/stubhub.NavigationCategory"
+          },
+          "type": "array"
+        },
+        "title": {
+          "example": "Broadway Shows",
+          "type": "string"
+        },
+        "url": {
+          "example": "https://www.stubhub.com/broadway-shows-tickets/category/138275421",
+          "type": "string"
+        },
+        "view_all_content": {
+          "example": "View More Theater",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "stubhub.PerformerEvent": {
+      "properties": {
+        "availability": {
+          "example": "http://schema.org/InStock",
+          "type": "string"
+        },
+        "extras": {
+          "description": "Extras is every field of the upstream JSON-LD node the typed members do\nnot model (description, eventStatus, image, doorTime, dateModified, ...).",
+          "type": "object"
+        },
+        "low_price": {
+          "example": 71.87,
+          "type": "number"
+        },
+        "name": {
+          "example": "Indianapolis Colts at Kansas City Chiefs",
+          "type": "string"
+        },
+        "price_currency": {
+          "example": "USD",
+          "type": "string"
+        },
+        "start_date": {
+          "example": "2026-09-20T19:20:00",
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        },
+        "venue_city": {
+          "example": "Kansas City",
+          "type": "string"
+        },
+        "venue_country": {
+          "example": "USA",
+          "type": "string"
+        },
+        "venue_name": {
+          "example": "GEHA Field at Arrowhead Stadium",
+          "type": "string"
+        },
+        "venue_state": {
+          "example": "Missouri",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "stubhub.PerformerEventsResponse": {
+      "properties": {
+        "count": {
+          "example": 10,
+          "type": "integer"
+        },
+        "events": {
+          "items": {
+            "$ref": "#/definitions/stubhub.PerformerEvent"
+          },
+          "type": "array"
+        },
+        "extras": {
+          "description": "Extras is the page-level JSON-LD the typed members do not model\n(@context, skipped graph nodes, other JSON-LD blocks).",
+          "type": "object"
+        },
+        "fetched_at": {
+          "type": "string"
+        },
+        "performer_id": {
+          "type": "integer"
+        },
+        "performer_slug": {
+          "type": "string"
+        },
+        "source_url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "stubhub.SearchGroup": {
+      "properties": {
+        "count": {
+          "example": 3,
+          "type": "integer"
+        },
+        "entity": {
+          "example": 5,
+          "type": "integer"
+        },
+        "results": {
+          "items": {
+            "$ref": "#/definitions/stubhub.SearchResult"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "stubhub.SearchResponse": {
+      "properties": {
+        "extras": {
+          "description": "Extras carries every upstream field this response does not model, with\nthe shape of the upstream body (see extras.go).",
+          "type": "object"
+        },
+        "fetched_at": {
+          "type": "string"
+        },
+        "groups": {
+          "items": {
+            "$ref": "#/definitions/stubhub.SearchGroup"
+          },
+          "type": "array"
+        },
+        "more": {
+          "type": "boolean"
+        },
+        "query": {
+          "example": "The Weeknd",
+          "type": "string"
+        },
+        "source_url": {
+          "type": "string"
+        },
+        "special_char_only": {
+          "type": "boolean"
+        }
+      },
+      "type": "object"
+    },
+    "stubhub.SearchResult": {
+      "properties": {
+        "category_image_url": {
+          "type": "string"
+        },
+        "entity_type": {
+          "example": 1,
+          "type": "integer"
+        },
+        "icon_name": {
+          "example": "Concert",
+          "type": "string"
+        },
+        "id": {
+          "example": 26202,
+          "type": "integer"
+        },
+        "image_url": {
+          "type": "string"
+        },
+        "subtitle": {
+          "example": "Concert Tickets",
+          "type": "string"
+        },
+        "title": {
+          "example": "The Weeknd",
+          "type": "string"
+        },
+        "url": {
+          "example": "https://www.stubhub.com/the-weeknd-tickets/performer/714235",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "stubhub.SuggestedSearch": {
+      "properties": {
+        "category_image_url": {
+          "type": "string"
+        },
+        "id": {
+          "example": 26202,
+          "type": "integer"
+        },
+        "title": {
+          "example": "The Weeknd",
+          "type": "string"
+        },
+        "top_level_category_id": {
+          "example": 3,
+          "type": "integer"
+        },
+        "url": {
+          "example": "https://www.stubhub.com/the-weeknd-tickets/performer/714235",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "stubhub.SuggestedSearchesResponse": {
+      "properties": {
+        "count": {
+          "example": 10,
+          "type": "integer"
+        },
+        "extras": {
+          "description": "Extras carries every upstream field this response does not model, with\nthe shape of the upstream body (see extras.go).",
+          "type": "object"
+        },
+        "fetched_at": {
+          "type": "string"
+        },
+        "source_url": {
+          "type": "string"
+        },
+        "suggestions": {
+          "items": {
+            "$ref": "#/definitions/stubhub.SuggestedSearch"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "stubhub.TrendingEvent": {
+      "properties": {
+        "category_id": {
+          "example": 4892,
+          "type": "integer"
+        },
+        "date": {
+          "example": "Sep 19 2026",
+          "type": "string"
+        },
+        "day_of_week": {
+          "example": "Sat",
+          "type": "string"
+        },
+        "event_id": {
+          "example": 160790802,
+          "type": "integer"
+        },
+        "image_url": {
+          "type": "string"
+        },
+        "is_date_confirmed": {
+          "type": "boolean"
+        },
+        "is_time_confirmed": {
+          "type": "boolean"
+        },
+        "location": {
+          "example": "Nanterre, Ile-de-France",
+          "type": "string"
+        },
+        "name": {
+          "example": "Celine Dion",
+          "type": "string"
+        },
+        "time": {
+          "example": "7:30 PM",
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        },
+        "venue_name": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "stubhub.TrendingEventsResponse": {
+      "properties": {
+        "count": {
+          "example": 20,
+          "type": "integer"
+        },
+        "events": {
+          "items": {
+            "$ref": "#/definitions/stubhub.TrendingEvent"
+          },
+          "type": "array"
+        },
+        "extras": {
+          "description": "Extras carries every upstream field this response does not model, with\nthe shape of the upstream body (see extras.go).",
+          "type": "object"
+        },
+        "fetched_at": {
+          "type": "string"
+        },
+        "page": {
+          "example": 1,
+          "type": "integer"
+        },
+        "page_size": {
+          "example": 20,
+          "type": "integer"
+        },
+        "source_url": {
+          "type": "string"
+        },
+        "top_level_category_id": {
+          "type": "integer"
+        },
+        "total_count": {
+          "example": 200,
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "stubhub.TrendingPerformer": {
+      "properties": {
+        "event_dates_range": {
+          "example": "Sep 16 - May 29 2027",
+          "type": "string"
+        },
+        "favorites_count": {
+          "example": 154655,
+          "type": "integer"
+        },
+        "id": {
+          "example": 20519,
+          "type": "integer"
+        },
+        "image_url": {
+          "type": "string"
+        },
+        "name": {
+          "example": "Bruno Mars",
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "stubhub.TrendingResponse": {
+      "properties": {
+        "count": {
+          "example": 10,
+          "type": "integer"
+        },
+        "extras": {
+          "description": "Extras carries every upstream field this response does not model, with\nthe shape of the upstream body (see extras.go).",
+          "type": "object"
+        },
+        "fetched_at": {
+          "type": "string"
+        },
+        "performers": {
+          "items": {
+            "$ref": "#/definitions/stubhub.TrendingPerformer"
+          },
+          "type": "array"
+        },
+        "source_url": {
+          "type": "string"
+        },
+        "top_level_category_id": {
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "stubhub.VenueEvent": {
+      "properties": {
+        "availability": {
+          "example": "http://schema.org/InStock",
+          "type": "string"
+        },
+        "extras": {
+          "description": "Extras is every field of the upstream JSON-LD node the typed members do\nnot model (description, eventStatus, image, doorTime, dateModified, ...).",
+          "type": "object"
+        },
+        "low_price": {
+          "example": 71.87,
+          "type": "number"
+        },
+        "name": {
+          "example": "Indianapolis Colts at Kansas City Chiefs",
+          "type": "string"
+        },
+        "price_currency": {
+          "example": "USD",
+          "type": "string"
+        },
+        "start_date": {
+          "example": "2026-09-20T19:20:00",
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "stubhub.VenueEventsResponse": {
+      "properties": {
+        "count": {
+          "example": 11,
+          "type": "integer"
+        },
+        "events": {
+          "items": {
+            "$ref": "#/definitions/stubhub.VenueEvent"
+          },
+          "type": "array"
+        },
+        "extras": {
+          "description": "Extras is the page-level JSON-LD the typed members do not model\n(@context, skipped graph nodes, other JSON-LD blocks).",
+          "type": "object"
+        },
+        "fetched_at": {
+          "type": "string"
+        },
+        "source_url": {
+          "type": "string"
+        },
+        "venue_id": {
+          "type": "integer"
+        },
+        "venue_slug": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "stubhub.carouselResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/stubhub.CarouselResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "stubhub.categoriesResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/stubhub.CategoriesResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "stubhub.categoryEventsResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/stubhub.CategoryEventsResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "stubhub.exploreResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/stubhub.ExploreResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "stubhub.navigationCategoriesResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/stubhub.NavigationCategoriesResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "stubhub.performerEventsResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/stubhub.PerformerEventsResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "stubhub.searchResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/stubhub.SearchResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "stubhub.suggestedSearchesResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/stubhub.SuggestedSearchesResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "stubhub.trendingEventsResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/stubhub.TrendingEventsResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "stubhub.trendingResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/stubhub.TrendingResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "stubhub.venueEventsResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/stubhub.VenueEventsResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    }
+  },
+  "host": "api.crawlora.net",
+  "info": {
+    "contact": {
+      "email": "support@crawlora.net",
+      "name": "API Support",
+      "url": "https://crawlora.net"
+    },
+    "description": "Crawlora is a hosted web-data and SERP API: call documented REST endpoints and get normalized JSON instead of HTML to parse — across search/SERP, maps and local, e-commerce, app stores, social, media and finance. One API key; Crawlora runs the proxy rotation, headless browsers and parsing behind the scenes. Billed pay-on-success: charged only on a successful 2xx response, 1-10 credits per call, with a free tier of 2,000 credits per month and no card. A hosted MCP server (mcp.crawlora.net/mcp) exposes the same catalog as agent tools. Search endpoints accept `q` as a universal alias for whichever search-term parameter they document (`query`, `term`, `keyword`, or Amazon's `k`), so one parameter name works across the whole catalog; an explicitly supplied documented name always wins.",
+    "license": {
+      "name": "Crawlora Terms of Service",
+      "url": "https://crawlora.net/terms"
+    },
+    "termsOfService": "https://crawlora.net/terms",
+    "title": "Crawlora API",
+    "version": "1.2",
+    "x-logo": {
+      "altText": "Crawlora",
+      "backgroundColor": "#FFFFFF",
+      "url": "https://raw.githubusercontent.com/Crawlora-org/crawlora-mcp/main/assets/logo-400x400.png"
+    }
+  },
+  "paths": {
+    "/stubhub/carousel": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns the performer-page alternative, recently viewed, maybe-interested, and trending-event carousel sections. Obtain performer_slug and performer_id from a real StubHub performer URL or another StubHub result.",
+        "operationId": "stubhub-carousel",
+        "parameters": [
+          {
+            "description": "StubHub performer URL slug",
+            "in": "query",
+            "name": "performer_slug",
+            "required": true,
+            "type": "string",
+            "x-example": "g-e-m-tickets"
+          },
+          {
+            "description": "StubHub performer numeric id",
+            "in": "query",
+            "name": "performer_id",
+            "required": true,
+            "type": "integer",
+            "x-example": 1503169
+          },
+          {
+            "description": "Top-level category: 1 (Theater), 2 (Sports), or 3 (Concerts)",
+            "enum": [
+              1,
+              2,
+              3
+            ],
+            "in": "query",
+            "name": "top_level_category_id",
+            "required": true,
+            "type": "integer",
+            "x-example": 1
+          },
+          {
+            "description": "StubHub category id",
+            "in": "query",
+            "name": "category_id",
+            "required": true,
+            "type": "integer",
+            "x-example": 23022
+          },
+          {
+            "description": "Latitude",
+            "in": "query",
+            "name": "lat",
+            "required": true,
+            "type": "number",
+            "x-example": 22.364
+          },
+          {
+            "description": "Longitude",
+            "in": "query",
+            "name": "lon",
+            "required": true,
+            "type": "number",
+            "x-example": 114.109
+          },
+          {
+            "default": 10,
+            "description": "Maximum items per carousel section; defaults to 10",
+            "in": "query",
+            "maximum": 50,
+            "minimum": 1,
+            "name": "max",
+            "type": "integer"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/stubhub.carouselResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List StubHub performer discovery carousels",
+        "tags": [
+          "stubhub"
+        ]
+      }
+    },
+    "/stubhub/categories": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Lists categories with currently-listed minimum ticket prices for a location and date range. This is a changing location/date-scoped feed, not the complete navigation taxonomy; use stubhub-navigation-categories for the full Theater, Sports, and Concerts tree.",
+        "operationId": "stubhub-categories",
+        "parameters": [
+          {
+            "description": "Latitude, -90 to 90",
+            "in": "query",
+            "name": "lat",
+            "required": true,
+            "type": "number",
+            "x-example": 34.0549076
+          },
+          {
+            "description": "Longitude, -180 to 180",
+            "in": "query",
+            "name": "lon",
+            "required": true,
+            "type": "number",
+            "x-example": -118.242643
+          },
+          {
+            "description": "Start of the date range: RFC3339 or a bare date (e.g. 2026-09-15). Defaults to now.",
+            "in": "query",
+            "name": "from",
+            "type": "string",
+            "x-example": "2026-09-15"
+          },
+          {
+            "description": "End of the date range, same accepted formats as from. Defaults to 14 days after from.",
+            "in": "query",
+            "name": "to",
+            "type": "string",
+            "x-example": "2026-09-29"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/stubhub.categoriesResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List StubHub's location-scoped category prices",
+        "tags": [
+          "stubhub"
+        ]
+      }
+    },
+    "/stubhub/category-events": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Lists paginated events in a single StubHub category (a sport league, team, or a top-level vertical -- use stubhub-categories to discover category ids) filtered by location, radius, and date range. A zero count with an empty events list is a valid no-results response.",
+        "operationId": "stubhub-category-events",
+        "parameters": [
+          {
+            "description": "A category id from stubhub-categories",
+            "in": "query",
+            "name": "category_id",
+            "required": true,
+            "type": "integer",
+            "x-example": 3
+          },
+          {
+            "description": "Latitude, -90 to 90",
+            "in": "query",
+            "name": "lat",
+            "required": true,
+            "type": "number",
+            "x-example": 40.7127753
+          },
+          {
+            "description": "Longitude, -180 to 180",
+            "in": "query",
+            "name": "lon",
+            "required": true,
+            "type": "number",
+            "x-example": -74.0059728
+          },
+          {
+            "description": "Start of the date range: RFC3339 or a bare date (e.g. 2026-09-15). Defaults to now.",
+            "in": "query",
+            "name": "from",
+            "type": "string",
+            "x-example": "2026-09-15"
+          },
+          {
+            "description": "End of the date range, same accepted formats as from. Defaults to 14 days after from.",
+            "in": "query",
+            "name": "to",
+            "type": "string",
+            "x-example": "2026-09-29"
+          },
+          {
+            "default": 1,
+            "description": "One-based result page",
+            "in": "query",
+            "minimum": 1,
+            "name": "page",
+            "type": "integer"
+          },
+          {
+            "default": 50,
+            "description": "Search radius in miles from lat/lon",
+            "in": "query",
+            "maximum": 500,
+            "minimum": 1,
+            "name": "radius_miles",
+            "type": "integer"
+          },
+          {
+            "default": false,
+            "description": "Also include parking-pass-only listings alongside regular events",
+            "in": "query",
+            "name": "include_parking_passes",
+            "type": "boolean"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/stubhub.categoryEventsResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List StubHub events in one category near a location",
+        "tags": [
+          "stubhub"
+        ]
+      }
+    },
+    "/stubhub/explore": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Discovers events near a location within a date range, optionally bounded by ticket price and by category. A zero count with an empty events list is a valid no-results response.",
+        "operationId": "stubhub-explore",
+        "parameters": [
+          {
+            "description": "Latitude, -90 to 90",
+            "in": "query",
+            "name": "lat",
+            "required": true,
+            "type": "number",
+            "x-example": 34.0549076
+          },
+          {
+            "description": "Longitude, -180 to 180",
+            "in": "query",
+            "name": "lon",
+            "required": true,
+            "type": "number",
+            "x-example": -118.242643
+          },
+          {
+            "description": "Start of the date range: RFC3339 or a bare date (e.g. 2026-09-15). Defaults to now.",
+            "in": "query",
+            "name": "from",
+            "type": "string",
+            "x-example": "2026-09-15"
+          },
+          {
+            "description": "End of the date range, same accepted formats as from. Defaults to 14 days after from.",
+            "in": "query",
+            "name": "to",
+            "type": "string",
+            "x-example": "2026-09-29"
+          },
+          {
+            "description": "Minimum ticket price filter",
+            "in": "query",
+            "name": "price_min",
+            "type": "integer"
+          },
+          {
+            "description": "Maximum ticket price filter",
+            "in": "query",
+            "name": "price_max",
+            "type": "integer"
+          },
+          {
+            "default": 0,
+            "description": "Filter to one top-level vertical",
+            "enum": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "in": "query",
+            "name": "top_level_category_id",
+            "type": "integer"
+          },
+          {
+            "description": "Filter to one category/subcategory id. stubhub-categories discovers ids with a currently-listed event nearby, but only a small subset -- known-good ids: NBA 6453, MLB 6456, NFL 5084, NHL 4871, MLS 5062, Tennis 1012, Golf 1009 (Sports); Pop/Rock 260542, Alternative Music 1059, Classical 1014, R&B 1027, Rap and Hip-Hop Music 1026 (Concerts); Comedy 1015, Musicals 1017, Plays 358959, Family 2294 (Theater); Festival Tickets 1023 (works alone, no top_level_category_id needed)",
+            "in": "query",
+            "name": "category_id",
+            "type": "integer",
+            "x-example": 6453
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/stubhub.exploreResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Discover StubHub events near a location",
+        "tags": [
+          "stubhub"
+        ]
+      }
+    },
+    "/stubhub/navigation-categories": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Lists the nested navigation taxonomy for one StubHub top-level category. The upstream accepts exactly category_id 1 (Theater), 2 (Sports), or 3 (Concerts). Use the returned ids and URLs to discover category and subcategory pages.",
+        "operationId": "stubhub-navigation-categories",
+        "parameters": [
+          {
+            "description": "Top-level category: 1=Theater, 2=Sports, 3=Concerts",
+            "enum": [
+              1,
+              2,
+              3
+            ],
+            "in": "query",
+            "name": "category_id",
+            "required": true,
+            "type": "integer",
+            "x-example": 1
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/stubhub.navigationCategoriesResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List StubHub's complete top-level navigation tree",
+        "tags": [
+          "stubhub"
+        ]
+      }
+    },
+    "/stubhub/performer-events": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Lists a performer or team's own upcoming schedule (event name, date, venue, starting price) from their StubHub page. Obtain a real performer_slug+performer_id pair from stubhub-trending's url field (e.g. https://www.stubhub.com/kansas-city-chiefs-tickets/performer/6063 -- slug \"kansas-city-chiefs-tickets\", id 6063). A zero count with an empty events list is a valid no-upcoming-events response.",
+        "operationId": "stubhub-performer-events",
+        "parameters": [
+          {
+            "description": "The performer's URL slug, e.g. kansas-city-chiefs-tickets",
+            "in": "query",
+            "name": "performer_slug",
+            "required": true,
+            "type": "string",
+            "x-example": "kansas-city-chiefs-tickets"
+          },
+          {
+            "description": "The performer's numeric id",
+            "in": "query",
+            "name": "performer_id",
+            "required": true,
+            "type": "integer",
+            "x-example": 6063
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/stubhub.performerEventsResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List a StubHub performer or team's upcoming events",
+        "tags": [
+          "stubhub"
+        ]
+      }
+    },
+    "/stubhub/search": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Searches StubHub's anonymous grouped-search endpoint. Results are returned in StubHub's own performer/grouping/event result groups; the upstream request uses multipart form data and requires no cookies or CSRF token.",
+        "operationId": "stubhub-search",
+        "parameters": [
+          {
+            "description": "Search query",
+            "in": "query",
+            "name": "query",
+            "required": true,
+            "type": "string",
+            "x-example": "The Weeknd"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/stubhub.searchResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Search StubHub for performers, events, and groupings",
+        "tags": [
+          "stubhub"
+        ]
+      }
+    },
+    "/stubhub/suggested-searches": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns StubHub's short, changing list of performers, groupings, and categories currently suggested by its search UI. It takes no query parameters.",
+        "operationId": "stubhub-suggested-searches",
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/stubhub.suggestedSearchesResponseDoc"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List StubHub's current search suggestions",
+        "tags": [
+          "stubhub"
+        ]
+      }
+    },
+    "/stubhub/trending": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Lists the performers/teams StubHub itself is currently featuring on its homepage hero rotation, each with a follower/favorites count and its upcoming event date range. A zero count with an empty performers list is a valid no-results response.",
+        "operationId": "stubhub-trending",
+        "parameters": [
+          {
+            "default": 0,
+            "description": "Filter to one top-level vertical",
+            "enum": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "in": "query",
+            "name": "top_level_category_id",
+            "type": "integer"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/stubhub.trendingResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List StubHub's currently-featured trending performers",
+        "tags": [
+          "stubhub"
+        ]
+      }
+    },
+    "/stubhub/trending-events": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Lists a paginated global feed of StubHub's currently-trending individual events (name, date, venue, canonical URL), optionally filtered to one top-level category vertical. Distinct from stubhub-trending, which rotates featured performers/teams rather than individual events. A zero count with an empty events list is a valid no-results response.",
+        "operationId": "stubhub-trending-events",
+        "parameters": [
+          {
+            "default": 0,
+            "description": "Filter to one top-level vertical",
+            "enum": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "in": "query",
+            "name": "top_level_category_id",
+            "type": "integer"
+          },
+          {
+            "default": 1,
+            "description": "One-based result page",
+            "in": "query",
+            "minimum": 1,
+            "name": "page",
+            "type": "integer"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/stubhub.trendingEventsResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List StubHub's currently-trending individual events",
+        "tags": [
+          "stubhub"
+        ]
+      }
+    },
+    "/stubhub/venue-events": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Lists a venue's own upcoming event calendar (event name, date, starting price) from its StubHub page. Obtain a real venue_slug+venue_id pair from another endpoint's event url field (e.g. https://www.stubhub.com/geha-field-at-arrowhead-stadium-tickets/venue/4467/ -- slug \"geha-field-at-arrowhead-stadium-tickets\", id 4467). A zero count with an empty events list is a valid no-upcoming-events response.",
+        "operationId": "stubhub-venue-events",
+        "parameters": [
+          {
+            "description": "The venue's URL slug, e.g. geha-field-at-arrowhead-stadium-tickets",
+            "in": "query",
+            "name": "venue_slug",
+            "required": true,
+            "type": "string",
+            "x-example": "geha-field-at-arrowhead-stadium-tickets"
+          },
+          {
+            "description": "The venue's numeric id",
+            "in": "query",
+            "name": "venue_id",
+            "required": true,
+            "type": "integer",
+            "x-example": 4467
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/stubhub.venueEventsResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List a StubHub venue's upcoming events",
+        "tags": [
+          "stubhub"
+        ]
+      }
+    }
+  },
+  "schemes": [
+    "https"
+  ],
+  "securityDefinitions": {
+    "ApiKeyAuth": {
+      "in": "header",
+      "name": "x-api-key",
+      "type": "apiKey"
+    }
+  },
+  "swagger": "2.0",
+  "tags": [
+    {
+      "name": "stubhub"
+    }
+  ]
+}
