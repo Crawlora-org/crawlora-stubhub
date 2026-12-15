@@ -1,0 +1,44 @@
+{
+  "name": "crawlora/stubhub",
+  "description": "PHP client for Crawlora's hosted StubHub API. Access ticketed event search, category browse, trending events, and venue and performer schedules.",
+  "keywords": [
+    "crawlora",
+    "api-client",
+    "sdk",
+    "web-scraping",
+    "scraping-api",
+    "stubhub",
+    "stubhub-api",
+    "stubhub-scraper",
+    "stubhub-data",
+    "stubhub-ticketed-event-search",
+    "stubhub-category-browse",
+    "stubhub-trending-events",
+    "stubhub-venue-performer-schedules"
+  ],
+  "type": "library",
+  "license": "MIT",
+  "require": {
+    "php": ">=8.1",
+    "ext-curl": "*",
+    "ext-json": "*"
+  },
+  "autoload": {
+    "psr-4": {
+      "Crawlora\\Stubhub\\": "src/Crawlora/Stubhub/"
+    }
+  },
+  "autoload-dev": {
+    "psr-4": {
+      "Crawlora\\Stubhub\\Tests\\": "tests/"
+    }
+  },
+  "scripts": {
+    "test": "php tests/client_test.php"
+  },
+  "homepage": "https://crawlora.net/?utm_source=packagist&utm_medium=referral&utm_campaign=platform-clients&utm_content=stubhub-php-homepage",
+  "support": {
+    "source": "https://github.com/Crawlora-org/crawlora-stubhub",
+    "docs": "https://github.com/Crawlora-org/crawlora-stubhub/blob/main/php/README.md"
+  }
+}

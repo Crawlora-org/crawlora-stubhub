@@ -1,0 +1,758 @@
+{
+  "platform": "stubhub",
+  "operationCount": 11,
+  "operationIds": [
+    "stubhub-carousel",
+    "stubhub-categories",
+    "stubhub-category-events",
+    "stubhub-explore",
+    "stubhub-navigation-categories",
+    "stubhub-performer-events",
+    "stubhub-search",
+    "stubhub-suggested-searches",
+    "stubhub-trending",
+    "stubhub-trending-events",
+    "stubhub-venue-events"
+  ],
+  "methods": {
+    "carousel": "stubhub-carousel",
+    "categories": "stubhub-categories",
+    "category_events": "stubhub-category-events",
+    "explore": "stubhub-explore",
+    "navigation_categories": "stubhub-navigation-categories",
+    "performer_events": "stubhub-performer-events",
+    "search": "stubhub-search",
+    "suggested_searches": "stubhub-suggested-searches",
+    "trending": "stubhub-trending",
+    "trending_events": "stubhub-trending-events",
+    "venue_events": "stubhub-venue-events"
+  },
+  "operations": {
+    "stubhub-carousel": {
+      "id": "stubhub-carousel",
+      "method": "GET",
+      "path": "/stubhub/carousel",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "performer_slug",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "performer_id",
+          "in": "query",
+          "type": "integer",
+          "required": true
+        },
+        {
+          "name": "top_level_category_id",
+          "in": "query",
+          "type": "integer",
+          "required": true,
+          "enum": [
+            "1",
+            "2",
+            "3"
+          ]
+        },
+        {
+          "name": "category_id",
+          "in": "query",
+          "type": "integer",
+          "required": true
+        },
+        {
+          "name": "lat",
+          "in": "query",
+          "type": "number",
+          "required": true
+        },
+        {
+          "name": "lon",
+          "in": "query",
+          "type": "number",
+          "required": true
+        },
+        {
+          "name": "max",
+          "in": "query",
+          "type": "integer"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "StubHub performer URL slug",
+          "in": "query",
+          "name": "performer_slug",
+          "required": true,
+          "type": "string",
+          "x-example": "g-e-m-tickets"
+        },
+        {
+          "description": "StubHub performer numeric id",
+          "in": "query",
+          "name": "performer_id",
+          "required": true,
+          "type": "integer",
+          "x-example": 1503169
+        },
+        {
+          "description": "Top-level category: 1 (Theater), 2 (Sports), or 3 (Concerts)",
+          "enum": [
+            1,
+            2,
+            3
+          ],
+          "in": "query",
+          "name": "top_level_category_id",
+          "required": true,
+          "type": "integer",
+          "x-example": 1
+        },
+        {
+          "description": "StubHub category id",
+          "in": "query",
+          "name": "category_id",
+          "required": true,
+          "type": "integer",
+          "x-example": 23022
+        },
+        {
+          "description": "Latitude",
+          "in": "query",
+          "name": "lat",
+          "required": true,
+          "type": "number",
+          "x-example": 22.364
+        },
+        {
+          "description": "Longitude",
+          "in": "query",
+          "name": "lon",
+          "required": true,
+          "type": "number",
+          "x-example": 114.109
+        },
+        {
+          "default": 10,
+          "description": "Maximum items per carousel section; defaults to 10",
+          "in": "query",
+          "maximum": 50,
+          "minimum": 1,
+          "name": "max",
+          "type": "integer"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "stubhub-categories": {
+      "id": "stubhub-categories",
+      "method": "GET",
+      "path": "/stubhub/categories",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "lat",
+          "in": "query",
+          "type": "number",
+          "required": true
+        },
+        {
+          "name": "lon",
+          "in": "query",
+          "type": "number",
+          "required": true
+        },
+        {
+          "name": "from",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "to",
+          "in": "query",
+          "type": "string"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Latitude, -90 to 90",
+          "in": "query",
+          "name": "lat",
+          "required": true,
+          "type": "number",
+          "x-example": 34.0549076
+        },
+        {
+          "description": "Longitude, -180 to 180",
+          "in": "query",
+          "name": "lon",
+          "required": true,
+          "type": "number",
+          "x-example": -118.242643
+        },
+        {
+          "description": "Start of the date range: RFC3339 or a bare date (e.g. 2026-09-15). Defaults to now.",
+          "in": "query",
+          "name": "from",
+          "type": "string",
+          "x-example": "2026-09-15"
+        },
+        {
+          "description": "End of the date range, same accepted formats as from. Defaults to 14 days after from.",
+          "in": "query",
+          "name": "to",
+          "type": "string",
+          "x-example": "2026-09-29"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "stubhub-category-events": {
+      "id": "stubhub-category-events",
+      "method": "GET",
+      "path": "/stubhub/category-events",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "category_id",
+          "in": "query",
+          "type": "integer",
+          "required": true
+        },
+        {
+          "name": "lat",
+          "in": "query",
+          "type": "number",
+          "required": true
+        },
+        {
+          "name": "lon",
+          "in": "query",
+          "type": "number",
+          "required": true
+        },
+        {
+          "name": "from",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "to",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "page",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "radius_miles",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "include_parking_passes",
+          "in": "query",
+          "type": "boolean"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "A category id from stubhub-categories",
+          "in": "query",
+          "name": "category_id",
+          "required": true,
+          "type": "integer",
+          "x-example": 3
+        },
+        {
+          "description": "Latitude, -90 to 90",
+          "in": "query",
+          "name": "lat",
+          "required": true,
+          "type": "number",
+          "x-example": 40.7127753
+        },
+        {
+          "description": "Longitude, -180 to 180",
+          "in": "query",
+          "name": "lon",
+          "required": true,
+          "type": "number",
+          "x-example": -74.0059728
+        },
+        {
+          "description": "Start of the date range: RFC3339 or a bare date (e.g. 2026-09-15). Defaults to now.",
+          "in": "query",
+          "name": "from",
+          "type": "string",
+          "x-example": "2026-09-15"
+        },
+        {
+          "description": "End of the date range, same accepted formats as from. Defaults to 14 days after from.",
+          "in": "query",
+          "name": "to",
+          "type": "string",
+          "x-example": "2026-09-29"
+        },
+        {
+          "default": 1,
+          "description": "One-based result page",
+          "in": "query",
+          "minimum": 1,
+          "name": "page",
+          "type": "integer"
+        },
+        {
+          "default": 50,
+          "description": "Search radius in miles from lat/lon",
+          "in": "query",
+          "maximum": 500,
+          "minimum": 1,
+          "name": "radius_miles",
+          "type": "integer"
+        },
+        {
+          "default": false,
+          "description": "Also include parking-pass-only listings alongside regular events",
+          "in": "query",
+          "name": "include_parking_passes",
+          "type": "boolean"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "stubhub-explore": {
+      "id": "stubhub-explore",
+      "method": "GET",
+      "path": "/stubhub/explore",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "lat",
+          "in": "query",
+          "type": "number",
+          "required": true
+        },
+        {
+          "name": "lon",
+          "in": "query",
+          "type": "number",
+          "required": true
+        },
+        {
+          "name": "from",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "to",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "price_min",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "price_max",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "top_level_category_id",
+          "in": "query",
+          "type": "integer",
+          "enum": [
+            "0",
+            "1",
+            "2",
+            "3"
+          ]
+        },
+        {
+          "name": "category_id",
+          "in": "query",
+          "type": "integer"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Latitude, -90 to 90",
+          "in": "query",
+          "name": "lat",
+          "required": true,
+          "type": "number",
+          "x-example": 34.0549076
+        },
+        {
+          "description": "Longitude, -180 to 180",
+          "in": "query",
+          "name": "lon",
+          "required": true,
+          "type": "number",
+          "x-example": -118.242643
+        },
+        {
+          "description": "Start of the date range: RFC3339 or a bare date (e.g. 2026-09-15). Defaults to now.",
+          "in": "query",
+          "name": "from",
+          "type": "string",
+          "x-example": "2026-09-15"
+        },
+        {
+          "description": "End of the date range, same accepted formats as from. Defaults to 14 days after from.",
+          "in": "query",
+          "name": "to",
+          "type": "string",
+          "x-example": "2026-09-29"
+        },
+        {
+          "description": "Minimum ticket price filter",
+          "in": "query",
+          "name": "price_min",
+          "type": "integer"
+        },
+        {
+          "description": "Maximum ticket price filter",
+          "in": "query",
+          "name": "price_max",
+          "type": "integer"
+        },
+        {
+          "default": 0,
+          "description": "Filter to one top-level vertical",
+          "enum": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "in": "query",
+          "name": "top_level_category_id",
+          "type": "integer"
+        },
+        {
+          "description": "Filter to one category/subcategory id. stubhub-categories discovers ids with a currently-listed event nearby, but only a small subset -- known-good ids: NBA 6453, MLB 6456, NFL 5084, NHL 4871, MLS 5062, Tennis 1012, Golf 1009 (Sports); Pop/Rock 260542, Alternative Music 1059, Classical 1014, R&B 1027, Rap and Hip-Hop Music 1026 (Concerts); Comedy 1015, Musicals 1017, Plays 358959, Family 2294 (Theater); Festival Tickets 1023 (works alone, no top_level_category_id needed)",
+          "in": "query",
+          "name": "category_id",
+          "type": "integer",
+          "x-example": 6453
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "stubhub-navigation-categories": {
+      "id": "stubhub-navigation-categories",
+      "method": "GET",
+      "path": "/stubhub/navigation-categories",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "category_id",
+          "in": "query",
+          "type": "integer",
+          "required": true,
+          "enum": [
+            "1",
+            "2",
+            "3"
+          ]
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Top-level category: 1=Theater, 2=Sports, 3=Concerts",
+          "enum": [
+            1,
+            2,
+            3
+          ],
+          "in": "query",
+          "name": "category_id",
+          "required": true,
+          "type": "integer",
+          "x-example": 1
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "stubhub-performer-events": {
+      "id": "stubhub-performer-events",
+      "method": "GET",
+      "path": "/stubhub/performer-events",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "performer_slug",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "performer_id",
+          "in": "query",
+          "type": "integer",
+          "required": true
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "The performer's URL slug, e.g. kansas-city-chiefs-tickets",
+          "in": "query",
+          "name": "performer_slug",
+          "required": true,
+          "type": "string",
+          "x-example": "kansas-city-chiefs-tickets"
+        },
+        {
+          "description": "The performer's numeric id",
+          "in": "query",
+          "name": "performer_id",
+          "required": true,
+          "type": "integer",
+          "x-example": 6063
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "stubhub-search": {
+      "id": "stubhub-search",
+      "method": "GET",
+      "path": "/stubhub/search",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "query",
+          "in": "query",
+          "type": "string",
+          "required": true
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Search query",
+          "in": "query",
+          "name": "query",
+          "required": true,
+          "type": "string",
+          "x-example": "The Weeknd"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "stubhub-suggested-searches": {
+      "id": "stubhub-suggested-searches",
+      "method": "GET",
+      "path": "/stubhub/suggested-searches",
+      "pathParams": [],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "stubhub-trending": {
+      "id": "stubhub-trending",
+      "method": "GET",
+      "path": "/stubhub/trending",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "top_level_category_id",
+          "in": "query",
+          "type": "integer",
+          "enum": [
+            "0",
+            "1",
+            "2",
+            "3"
+          ]
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "default": 0,
+          "description": "Filter to one top-level vertical",
+          "enum": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "in": "query",
+          "name": "top_level_category_id",
+          "type": "integer"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "stubhub-trending-events": {
+      "id": "stubhub-trending-events",
+      "method": "GET",
+      "path": "/stubhub/trending-events",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "top_level_category_id",
+          "in": "query",
+          "type": "integer",
+          "enum": [
+            "0",
+            "1",
+            "2",
+            "3"
+          ]
+        },
+        {
+          "name": "page",
+          "in": "query",
+          "type": "integer"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "default": 0,
+          "description": "Filter to one top-level vertical",
+          "enum": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "in": "query",
+          "name": "top_level_category_id",
+          "type": "integer"
+        },
+        {
+          "default": 1,
+          "description": "One-based result page",
+          "in": "query",
+          "minimum": 1,
+          "name": "page",
+          "type": "integer"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "stubhub-venue-events": {
+      "id": "stubhub-venue-events",
+      "method": "GET",
+      "path": "/stubhub/venue-events",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "venue_slug",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "venue_id",
+          "in": "query",
+          "type": "integer",
+          "required": true
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "The venue's URL slug, e.g. geha-field-at-arrowhead-stadium-tickets",
+          "in": "query",
+          "name": "venue_slug",
+          "required": true,
+          "type": "string",
+          "x-example": "geha-field-at-arrowhead-stadium-tickets"
+        },
+        {
+          "description": "The venue's numeric id",
+          "in": "query",
+          "name": "venue_id",
+          "required": true,
+          "type": "integer",
+          "x-example": 4467
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    }
+  }
+}
